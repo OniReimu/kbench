@@ -142,3 +142,16 @@ def test_uld_combines_known_logits_and_changes_argmax() -> None:
     assert torch.equal(second_combined, expected)
     assert processor.calls == 2
     assert torch.equal(assistant.seen_input_ids[1], torch.tensor([[9]]))
+
+
+def test_assistant_with_non_finite_logits_is_refused() -> None:
+    import pytest
+
+    scores = torch.tensor([[3.0, 2.0, 1.0]])
+    for bad in (float("nan"), float("inf"), float("-inf")):
+        assistant = _KnownLogitsModel(torch.tensor([[[bad, 0.0, 0.0]]]))
+        processor = ULDLogitsProcessor(
+            assistant_model=assistant, weight=-1.0, top_logit_filter=0.5
+        )
+        with pytest.raises(ValueError, match="non-finite logits"):
+            processor(torch.tensor([[7]]), scores)

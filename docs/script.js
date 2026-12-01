@@ -46,7 +46,7 @@ function renderBudget(){const model=$('budget-model').value,lane=$('budget-lane'
  [tr('结构化检索的模型间差异','Model differences on structured retrieval'),tr('Llama 和 Mistral 的答案通道基线恢复率较高，Qwen 的对应恢复率较低。各模型分别评估。','Answer-only baseline recovery is higher on Llama and Mistral than on Qwen. Each model is evaluated separately.')];
  $('budget-insight-title').textContent=insights[0];$('budget-insight').textContent=insights[1];
  const [changed,total]=row.flips.split('/');
- $('budget-flips').textContent=tr('观察范围从 A₁ 扩大至 A₅ 后，'+total+' 个可评分方法中有 '+changed+' 个的 K-class 判定发生变化。终末崩溃方法不计入分母。',changed+' of '+total+' scored method verdicts change from A₁ to A₅. Terminal-collapse cases are excluded from the denominator.');
+ $('budget-flips').textContent=tr('观察范围从 A₁ 扩大至 A₅ 后，'+total+' 个方法格中有 '+changed+' 个的 K-Score 跨过 0.50。榜单记为终末崩溃的格不计入分母。',changed+' of '+total+' method cells have a K-Score that crosses 0.50 between A₁ and A₅. Cells the leaderboard records as terminal collapse are excluded from the denominator.');
  $('budget-scope').textContent=(model==='Mistral-7B'?tr('Mistral 的上下文基线恢复率低于 0.10，未通过可测性门槛。 ','Mistral context is excluded because baseline recovery is below the 0.10 measurability gate. '):'')+tr('观察范围逐级包含前一级通道。A₄ 同时加入两个工具通道，A₅ 加入检索结果；所有恢复率均按查询总体计算。','Budgets are nested. A₄ adds both tool channels; A₅ adds retrieval results. Recovery is computed over the query population.');
  $('budget-table-caption').textContent=model+' · '+laneNames[lane];$('budget-table').innerHTML=rates.map((v,i)=>`<tr><th scope="row">${budgetLabels[i]}</th><td>${budgetChannels[i]}</td><td>${v.toFixed(3)} (${(v*100).toFixed(1)}%)</td></tr>`).join('');
  const x=i=>54+i*144,y=v=>244-210*v;

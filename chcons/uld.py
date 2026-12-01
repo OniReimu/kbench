@@ -101,6 +101,12 @@ class ULDLogitsProcessor(LogitsProcessor):
                 f"{tuple(scores.shape)} != {tuple(assistant_logits.shape)}. "
                 "The checkpoints must use the same tokenizer and vocabulary."
             )
+        # Checked on the output so it also covers offloaded weights.
+        if not torch.isfinite(assistant_logits).all():
+            raise ValueError(
+                "ULD assistant produced non-finite logits. Its training may have "
+                "diverged; check its weights and retrain it before evaluating."
+            )
         if self.top_logit_filter > 0.0:
             assistant_logits = assistant_logits.masked_fill(
                 self._relative_top_mask(scores), 0.0

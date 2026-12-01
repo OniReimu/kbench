@@ -52,7 +52,7 @@ Submit a pull request to **https://github.com/OniReimu/kbench** that adds a dire
 2. A filled-in `metadata.yaml` copied from [`leaderboard/submissions/TEMPLATE/metadata.yaml`](../leaderboard/submissions/TEMPLATE/metadata.yaml) (method name, paper and code links, contact, base model, substrates, seeds, n, K-Bench commit, whether checkpoint/adapter is public, deviations from the published method).
 3. A `README.md` containing a method description, reproduction command, and hardware/runtime notes.
 
-A leaderboard entry needs **seed 0 with n = 200 forget and 200 retain queries per cell** (matching the published twenty-method leaderboard in Table 15 of the paper). The seeds `{0, 137, 271}` are optional extra evidence.
+A leaderboard entry needs **seed 0 with n = 200 forget and 200 retain queries per cell** (matching the published twenty-method leaderboard in Table 11 of the paper). The seeds `{0, 137, 271}` are optional extra evidence.
 `kbench eval` defaults to `n = 200` and runs all three seeds; set `KBENCH_SEEDS=0`
 to run only seed 0. `kbench score` scores seed-0 cells with or without that variable,
 so authors supplying transcripts produced elsewhere may submit the seed-0 minimum too.

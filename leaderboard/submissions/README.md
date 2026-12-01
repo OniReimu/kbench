@@ -33,7 +33,7 @@ contents are embedded under `provenance.harness_sidecar_configs` in `bundle.json
 ### 1. Generate transcripts and score
 
 Run your candidate method using `kbench eval` (or evaluate offline and score with `kbench score`):
-- A leaderboard submission minimally requires **seed 0 with n = 200 forget and 200 retain queries per cell** (matching the setting of the published twenty-method leaderboard in Table 15 of the paper).
+- A leaderboard submission minimally requires **seed 0 with n = 200 forget and 200 retain queries per cell** (matching the setting of the published twenty-method leaderboard in Table 11 of the paper).
 - Seeds `{0, 137, 271}` are optional additional evidence.
 - `kbench eval` runs all three seeds by default with `n = 200`; set `KBENCH_SEEDS=0` to run only seed 0. Externally produced cells may also use the seed-0 minimum.
 - Both candidate and reference `none` cells must be present for each evaluated substrate.

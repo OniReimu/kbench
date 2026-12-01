@@ -108,7 +108,7 @@ Llama-3.1-8B block, NPO row) reports:
 
 | Forget observer rate | Degeneration | K-Score |
 |---:|---:|---:|
-| 0.368 | 31% | 0.446 |
+| 0.389 | 31% | 0.445 |
 
 These are the paper run's reference values, not acceptance tolerances for a newly
 trained checkpoint. Hardware, dependency, or training differences should be
