@@ -2,6 +2,8 @@
 
 [**Paper**](https://arxiv.org/abs/2609.12808) · [**Leaderboard**](https://huggingface.co/spaces/kbench/K-Bench-Leaderboard) · [**Project site**](https://saberyu.pro/kbench/) · [**Assets**](https://huggingface.co/datasets/kbench/kbench-assets)
 
+**K-Bench v1 was accepted at AAAI-27.** The paper, code and leaderboard here are K-Bench v2.
+
 K-Bench measures whether information meant to be forgotten can still be recovered
 from a deployed tool-using language-model agent. It observes six channels across
 parametric (P), context (C), and retrieval (R-text and R-struct) substrates and
@@ -230,7 +232,7 @@ the method path. The full adapter contract is in [Contributing](CONTRIBUTING.md)
 
 ## Included method adapters
 
-K-Bench v1.0 exposes **9 available built-in adapter short names**. Each is accepted
+K-Bench exposes **9 available built-in adapter short names**. Each is accepted
 by the evaluator, constructs through `get_intervention`, and has no recorded failing
 port-conformance result:
 
