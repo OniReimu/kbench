@@ -18,7 +18,7 @@ EVALUATOR = ROOT / "scripts" / "02_baseline_leakage.py"
 def _documented_available() -> tuple[int, tuple[str, ...]]:
     text = README.read_text(encoding="utf-8")
     match = re.search(
-        r"K-Bench v1\.0 exposes \*\*(\d+) available built-in adapter short names\*\*\.(.*?)"
+        r"K-Bench exposes \*\*(\d+) available built-in adapter short names\*\*\.(.*?)"
         r"The following registered ports are experimental",
         text,
         flags=re.DOTALL,

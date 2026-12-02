@@ -291,7 +291,7 @@ JSONL cells under `cells/`. It does not copy separate `.config.json` files.
 built MyMethod.kbench-bundle (MyMethod.kbench-bundle/bundle.json)
 K-Bench offline report
 Schema: kbench-transcript-bundle@1-candidate
-K-Bench version: 1.0.0
+K-Bench version: 2.0.0
 Scorer: v2
 
 Method: MyMethod

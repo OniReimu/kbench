@@ -76,7 +76,7 @@ def _kbench_version() -> str:
     try:
         return importlib.metadata.version("kbench")
     except importlib.metadata.PackageNotFoundError:
-        return "1.0.0"
+        return "2.0.0"
 
 
 def validate_name(name: str) -> str | None:
